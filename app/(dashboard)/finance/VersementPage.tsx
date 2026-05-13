@@ -29,6 +29,7 @@ const VersementPage = ({ profil }: { profil: IUtilisateur }) => {
   const [formModal, setFormModal] = useState(false);
   const [comptes, setComptes] = useState<ICompte[]>([]);
   const [page, setPage] = React.useState(1);
+  const [compteId,setCompteId]=useState("")
 
   const versements = useQuery({
     queryKey: ["versements"],
@@ -39,6 +40,7 @@ const VersementPage = ({ profil }: { profil: IUtilisateur }) => {
   useEffect(() => {
     setFormModal(!formModal);
     getComptes().then((r) => {
+      console.log(r);
       setComptes(r);
     });
   }, []);
@@ -153,10 +155,10 @@ const VersementPage = ({ profil }: { profil: IUtilisateur }) => {
             type="hidden"
             value={profil?.succursaleId.toString()}
           />
-          <Select label="Compte" labelPlacement="outside" name="compte">
+          <Select isRequired label="Compte" labelPlacement="outside" name="compte" >
             {comptes?.map((compte, i) => (
-              <SelectItem key={`${compte?.id}`}>
-                {compte?.numero} [{compte?.banque.nom} - ${compte.devise}]
+              <SelectItem key={`${compte?.id}`} className="">
+                 {`${compte?.numero} ${compte?.banque.nom} - ${compte.devise}`}
               </SelectItem>
             ))}
           </Select>
